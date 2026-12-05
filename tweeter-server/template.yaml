@@ -17,6 +17,8 @@ Globals:
     Environment:
       Variables:
         PROFILE_IMAGES_BUCKET: !Ref profileImagesBucket
+        POST_STATUS_QUEUE_URL: !Ref PostStatusQueue
+        UPDATE_FEED_QUEUE_URL: !Ref UpdateFeedQueue
 
 
 #
@@ -55,6 +57,15 @@ Metadata:
             - s3:PutObject
             - s3:GetObject
           Resource: !Sub "${profileImagesBucket.Arn}/*"
+        - Effect: Allow
+          Action:
+            - sqs:SendMessage
+            - sqs:ReceiveMessage
+            - sqs:DeleteMessage
+            - sqs:GetQueueAttributes
+          Resource:
+            - !GetAtt PostStatusQueue.Arn
+            - !GetAtt UpdateFeedQueue.Arn
 
   x-common-cors-headers: &commonCorsHeaders
     method.response.header.Access-Control-Allow-Origin: "'*'"
@@ -318,13 +329,18 @@ Resources:
               responses: *commonSwaggerResponses
 
   #
-  # SQS Queues  (This will become relevant in Milestone 4. For M3, leave this section commented out.)
+  # SQS Queues
   #
 
-  #   MyQueue:
-  #     Type: AWS::SQS::Queue
-  #     Properties:
-  #       QueueName: MyQueue
+  PostStatusQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 180
+
+  UpdateFeedQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 180
 
 
   #
@@ -549,21 +565,38 @@ Resources:
 
 
   #
-  # SQS Queue Lambda Functions  (This will become relevant in Milestone 4. For M3, leave this section commented out.)
+  # SQS Queue Lambda Functions
   #
 
-  #   MyQueueFunction:
-  #     Type: AWS::Serverless::Function
-  #     Properties:
-  #       FunctionName: MyQueueFunction
-  #       Handler: <PATH TO LAMBDA HANDLER>
-  #       Policies: *commonPolicies
-  #       Events:
-  #         SQSTrigger:
-  #           Type: SQS
-  #           Properties:
-  #             Queue: !GetAtt MyQueue.Arn
-  #             Enabled: true
+  postUpdateFeedMessagesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: postUpdateFeedMessagesFunction
+      Handler: lambda/status/PostUpdateFeedMessagesLambda.handler
+      Timeout: 30
+      Policies: *commonPolicies
+      Events:
+        SQSTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt PostStatusQueue.Arn
+            BatchSize: 1
+
+  updateFeedsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: updateFeedsFunction
+      Handler: lambda/status/UpdateFeedsLambda.handler
+      Timeout: 30
+      Policies: *commonPolicies
+      Events:
+        SQSTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt UpdateFeedQueue.Arn
+            BatchSize: 1
+            ScalingConfig:
+              MaximumConcurrency: 10
 
 
   #
@@ -639,7 +672,10 @@ Resources:
     Type: AWS::DynamoDB::Table
     Properties:
       TableName: feed
-      BillingMode: PAY_PER_REQUEST
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
       AttributeDefinitions:
         - AttributeName: receiver_alias
           AttributeType: S

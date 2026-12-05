@@ -153,3 +153,8 @@
 - Tool: Cline
 - Task: Extract duplicated alias-to-UserDto resolution in FollowService into a private resolveUsers helper using Promise.all and flatMap, preserving public signatures and behavior. Validate with the tweeter-server build without adding tests.
 - Review: Verified the newly created helper function preserved the original logic and that it is called properly by the two other functions.
+
+## 2026-12-05: tweeter-server/template.yaml, AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Add Standard SQS queues, asynchronous feed fan-out Lambda triggers, global queue URL variables, and shared SQS permissions. Set only the feed table to provisioned capacity of 5 RCU and 5 WCU, preserving existing endpoints and handlers, and validate the SAM template.
+- Review: I verified the new template.yaml specifications were written as I had specified, and verified that sam validate passed.
