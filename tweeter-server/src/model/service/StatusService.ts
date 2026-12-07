@@ -3,17 +3,17 @@ import { StatusDto } from "tweeter-shared";
 import { Service } from "./Service";
 import { DAOFactory } from "../dao/DAOFactory";
 import { StatusDAO } from "../dao/StatusDAO";
-import { FollowDAO } from "../dao/FollowDAO";
+import { QueueDAO } from "../dao/QueueDAO";
 import { AuthService } from "./AuthService";
 
 export class StatusService implements Service {
   private readonly statusDAO: StatusDAO;
-  private readonly followDAO: FollowDAO;
+  private readonly queueDAO: QueueDAO;
   private readonly authService: AuthService;
 
   constructor(factory: DAOFactory) {
     this.statusDAO = factory.getStatusDAO();
-    this.followDAO = factory.getFollowDAO();
+    this.queueDAO = factory.getQueueDAO();
     this.authService = new AuthService(factory.getAuthDAO());
   }
 
@@ -25,20 +25,7 @@ export class StatusService implements Service {
 
     await this.statusDAO.putStory(statusDto);
 
-    let lastFollowerAlias: string | undefined;
-    let hasMore: boolean;
-    do {
-      const [followerAliases, moreFollowers] = await this.followDAO.getPageOfFollowers(
-        statusDto.user.alias,
-        25,
-        lastFollowerAlias,
-      );
-      if (followerAliases.length > 0) {
-        await this.statusDAO.putFeedBatch(followerAliases, statusDto);
-        lastFollowerAlias = followerAliases[followerAliases.length - 1];
-      }
-      hasMore = moreFollowers;
-    } while (hasMore);
+    await this.queueDAO.sendPostStatusMessage(statusDto);
   }
 
   public async getStoryItems(

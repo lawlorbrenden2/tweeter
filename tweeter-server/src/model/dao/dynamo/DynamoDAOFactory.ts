@@ -3,9 +3,11 @@ import { AuthDAO } from "../AuthDAO";
 import { DAOFactory } from "../DAOFactory";
 import { FollowDAO } from "../FollowDAO";
 import { ImageDAO } from "../ImageDAO";
+import { QueueDAO } from "../QueueDAO";
 import { StatusDAO } from "../StatusDAO";
 import { UserDAO } from "../UserDAO";
 import { S3ImageDAO } from "../s3/S3ImageDAO";
+import { SqsQueueDAO } from "../sqs/SqsQueueDAO";
 import { DynamoAuthDAO } from "./DynamoAuthDAO";
 import { DynamoFollowDAO } from "./DynamoFollowDAO";
 import { DynamoStatusDAO } from "./DynamoStatusDAO";
@@ -30,5 +32,9 @@ export class DynamoDAOFactory implements DAOFactory {
 
   getImageDAO(): ImageDAO {
     return new S3ImageDAO();
+  }
+
+  getQueueDAO(): QueueDAO {
+    return new SqsQueueDAO();
   }
 }
