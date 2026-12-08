@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "npm run compile",
+    "seed": "node dist/batch/BatchLoadScript.js",
     "compile": "npm run clean && tsc",
     "clean": "rimraf dist",
     "build:layer": "rm -rf layer/nodejs/node_modules && cp -R node_modules layer/nodejs/ && rm -f layer/nodejs/node_modules/tweeter-shared && cp -R ../tweeter-shared layer/nodejs/node_modules/tweeter-shared"

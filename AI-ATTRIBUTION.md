@@ -178,3 +178,8 @@
 - Tool: Cline
 - Task: Create a follow-relationship batch-load DAO using the shared DynamoDB client and exact follows key attributes, with batches of 25 and up to five exponential-backoff retries for unprocessed items. Validate with the tweeter-server build without modifying existing DAOs, services, Lambdas, or template.yaml.
 - Review: Verified FillFollowTableDao.ts was implemented as specified and the variable names matched DynamoFollowDAO.ts.
+
+## 2026-12-07: tweeter-server/src/batch/BatchLoadScript.ts (new file), tweeter-server/package.json, AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Create the 10,000-user batch loader for @daisy with 200-item chunks, progress logging, follower-count update, elapsed timing, and error handling, and add the server seed npm script. Validate with the server build without modifying existing DAOs, services, Lambdas, or template.yaml.
+- Review: Ran the script and verified that it worked.
