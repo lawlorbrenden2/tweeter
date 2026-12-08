@@ -168,3 +168,8 @@
 - Tool: Cline
 - Task: Implement the two SQS consumer Lambda handlers for asynchronous feed fan-out, paginating followers in pages of 250 and queuing chunks of 25 before writing feed batches. Validate with the tweeter-server build without modifying existing handlers, DAOs, services, templates, or adding unit test files.
 - Review: I verified that both Lambdas were imlemented correctly and verified that every command successfully ran.
+
+## 2026-12-07: tweeter-server/src/batch/FillUserTableDao.ts (new file), AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Create a test-user batch-load DAO using the shared DynamoDB client, one bcrypt hash, 25-user batches with exponential-backoff retries, and atomic follower-count increments matching the existing user schema. Validate with the tweeter-server build without changing existing DAOs, services, Lambdas, or template.yaml.
+- Review: Verified that FillUserTableDao.ts was implemented as specified and the variable names matched DynamoUserDAO.ts.
