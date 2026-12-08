@@ -173,3 +173,8 @@
 - Tool: Cline
 - Task: Create a test-user batch-load DAO using the shared DynamoDB client, one bcrypt hash, 25-user batches with exponential-backoff retries, and atomic follower-count increments matching the existing user schema. Validate with the tweeter-server build without changing existing DAOs, services, Lambdas, or template.yaml.
 - Review: Verified that FillUserTableDao.ts was implemented as specified and the variable names matched DynamoUserDAO.ts.
+
+## 2026-12-07: tweeter-server/src/batch/FillFollowTableDao.ts (new file), AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Create a follow-relationship batch-load DAO using the shared DynamoDB client and exact follows key attributes, with batches of 25 and up to five exponential-backoff retries for unprocessed items. Validate with the tweeter-server build without modifying existing DAOs, services, Lambdas, or template.yaml.
+- Review: Verified FillFollowTableDao.ts was implemented as specified and the variable names matched DynamoFollowDAO.ts.
