@@ -193,3 +193,8 @@
 - Tool: Cline
 - Task: Skip obsolete FakeData integration suites that assume fixed users, fabricated tokens, and seeded data unavailable in the live DynamoDB backend. Leave all unit tests intact and validate with npm test in tweeter-web.
 - Review: Reviewed that the tests were properly skipped and that all tests passed (In hindsight, I should have just done this one myself).
+
+## 2026-12-10: tweeter-web/test/presenter/PostStatusIntegration.test.ts (new file), AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Add a Jest and ts-mockito integration test that logs in @follower1, posts through the real PostStatusPresenter and StatusService, verifies the success notification, and checks the newest live story status and full author details with a 20-second timeout.
+- Review: Checked that the new test tested what I requested and that it passed
