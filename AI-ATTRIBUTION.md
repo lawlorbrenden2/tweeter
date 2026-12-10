@@ -188,3 +188,8 @@
 - Tool: Cline
 - Task: Change UsersTable, AuthTokensTable, FollowsTable, and StoryTable to provisioned capacity of 5 RCU and 5 WCU, and add matching capacity to follows_index. Leave FeedTable and all other resources unchanged and validate the SAM template.
 - Review: Verified all the changes were made as specified and that sam validate passed
+
+## 2026-12-10: tweeter-web/test/network/ServerFacade.test.ts, tweeter-web/test/model.service/StatusService.test.ts, AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Skip obsolete FakeData integration suites that assume fixed users, fabricated tokens, and seeded data unavailable in the live DynamoDB backend. Leave all unit tests intact and validate with npm test in tweeter-web.
+- Review: Reviewed that the tests were properly skipped and that all tests passed (In hindsight, I should have just done this one myself).
