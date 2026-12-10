@@ -594,9 +594,9 @@ Resources:
           Type: SQS
           Properties:
             Queue: !GetAtt UpdateFeedQueue.Arn
-            BatchSize: 1
+            BatchSize: 10
             ScalingConfig:
-              MaximumConcurrency: 10
+              MaximumConcurrency: 4
 
 
   #

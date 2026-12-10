@@ -198,3 +198,8 @@
 - Tool: Cline
 - Task: Add a Jest and ts-mockito integration test that logs in @follower1, posts through the real PostStatusPresenter and StatusService, verifies the success notification, and checks the newest live story status and full author details with a 20-second timeout.
 - Review: Checked that the new test tested what I requested and that it passed
+
+## 2026-12-10: tweeter-server/template.yaml, tweeter-server/src/lambda/status/UpdateFeedsLambda.ts, AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Set the feed fan-out SQS trigger batch size to 10 and maximum concurrency to 4, and throttle each record to take at least 1000 ms including its feed batch write. Validate with the server build and sam validate without modifying other Lambdas, DAOs, services, or tests.
+- Review: Checked that the changes were made as specified and that sam validate passed.

@@ -9,7 +9,13 @@ export const handler = async (
   const statusDAO = factory.getStatusDAO();
 
   for (const record of event.Records) {
+    const startTimeMillis = Date.now();
     const message: UpdateFeedMessage = JSON.parse(record.body);
     await statusDAO.putFeedBatch(message.followerAliases, message.status);
+
+    const elapsedTime = Date.now() - startTimeMillis;
+    if (elapsedTime < 1000) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 1000 - elapsedTime));
+    }
   }
 };
