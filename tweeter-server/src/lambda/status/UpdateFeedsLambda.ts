@@ -14,8 +14,8 @@ export const handler = async (
     await statusDAO.putFeedBatch(message.followerAliases, message.status);
 
     const elapsedTime = Date.now() - startTimeMillis;
-    if (elapsedTime < 1000) {
-      await new Promise<void>((resolve) => setTimeout(resolve, 1000 - elapsedTime));
+    if (elapsedTime < 850) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 850 - elapsedTime));
     }
   }
 };
