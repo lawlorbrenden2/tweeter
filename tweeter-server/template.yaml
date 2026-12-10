@@ -607,7 +607,10 @@ Resources:
     Type: AWS::DynamoDB::Table
     Properties:
       TableName: users
-      BillingMode: PAY_PER_REQUEST
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
       AttributeDefinitions:
         - AttributeName: alias
           AttributeType: S
@@ -619,7 +622,10 @@ Resources:
     Type: AWS::DynamoDB::Table
     Properties:
       TableName: authtokens
-      BillingMode: PAY_PER_REQUEST
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
       AttributeDefinitions:
         - AttributeName: token
           AttributeType: S
@@ -631,7 +637,10 @@ Resources:
     Type: AWS::DynamoDB::Table
     Properties:
       TableName: follows
-      BillingMode: PAY_PER_REQUEST
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
       AttributeDefinitions:
         - AttributeName: follower_handle
           AttributeType: S
@@ -644,6 +653,9 @@ Resources:
           KeyType: RANGE
       GlobalSecondaryIndexes:
         - IndexName: follows_index
+          ProvisionedThroughput:
+            ReadCapacityUnits: 5
+            WriteCapacityUnits: 5
           KeySchema:
             - AttributeName: followee_handle
               KeyType: HASH
@@ -656,7 +668,10 @@ Resources:
     Type: AWS::DynamoDB::Table
     Properties:
       TableName: story
-      BillingMode: PAY_PER_REQUEST
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
       AttributeDefinitions:
         - AttributeName: sender_alias
           AttributeType: S

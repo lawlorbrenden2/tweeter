@@ -183,3 +183,8 @@
 - Tool: Cline
 - Task: Create the 10,000-user batch loader for @daisy with 200-item chunks, progress logging, follower-count update, elapsed timing, and error handling, and add the server seed npm script. Validate with the server build without modifying existing DAOs, services, Lambdas, or template.yaml.
 - Review: Ran the script and verified that it worked.
+
+## 2026-12-09: tweeter-server/template.yaml, AI-ATTRIBUTION.md
+- Tool: Cline
+- Task: Change UsersTable, AuthTokensTable, FollowsTable, and StoryTable to provisioned capacity of 5 RCU and 5 WCU, and add matching capacity to follows_index. Leave FeedTable and all other resources unchanged and validate the SAM template.
+- Review: Verified all the changes were made as specified and that sam validate passed
